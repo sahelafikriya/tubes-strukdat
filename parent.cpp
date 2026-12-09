@@ -1,4 +1,4 @@
-// fungsi group
+// sahela
 #include "tubes.h"
 
 void createListParent(ListParent &L) { L.first = NULL; }
