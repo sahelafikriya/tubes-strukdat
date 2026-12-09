@@ -1,4 +1,4 @@
-// relasi, pencarian, statistik
+// fatma
 #include "tubes.h"
 
 void insertRelasi(adrParent P, adrChild C) {
