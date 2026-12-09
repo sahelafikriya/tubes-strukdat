@@ -1,4 +1,4 @@
-// fungsi netizen
+// berliane
 #include "tubes.h"
 
 void createListChild(ListChild &L) { L.first = NULL; }
