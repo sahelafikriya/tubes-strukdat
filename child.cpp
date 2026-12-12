@@ -5,10 +5,11 @@ void createListNetizen(ListNetizen &LN) {
     LN.first = NULL;
 }
 
-adrNetizen newNetizen(int id, string nama) {
+adrNetizen newNetizen(int id, string nama, string username) {
     adrNetizen c = new Netizen;
     c->id = id;
     c->nama = nama;
+    c->username = username;
     c->next = NULL;
     return c;
 }
@@ -48,6 +49,6 @@ void showNetizen(ListNetizen LN) {
         cout << "Belum ada data netizen." << endl;
     }
     for (adrNetizen c = LN.first; c != NULL; c = c->next) {
-        cout << "[" << c->id << "] " << c->nama << endl;
+        cout << "[" << c->id << "] " << c->nama << " (@" << c->username << ")" << endl;
     }
 }
