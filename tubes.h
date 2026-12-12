@@ -3,69 +3,76 @@
 
 #include <iostream>
 #include <string>
+#include <cstdlib>
 using namespace std;
 
-struct Group;
-struct Netizen;
+// ===== Info (data) =====
+struct Group {
+    string idGroup;
+    string namaGroup;
+    string kategori;
+};
+
+struct Netizen {
+    string idNetizen;
+    string nama;
+    string username;
+};
+
+struct elmParent;
+struct elmChild;
 struct Relasi;
-typedef Group* adrGroup;
-typedef Netizen* adrNetizen;
+typedef elmParent* adrParent;
+typedef elmChild* adrChild;
 typedef Relasi* adrRelasi;
 
 // List parent: DOUBLE linked list, insert LAST
-struct Group {
-    int id;
-    string nama;
-    string kategori;
-    adrRelasi firstRelasi;   // list relasi milik group (Model 2)
-    adrGroup prev, next;
+struct elmParent {
+    Group info;
+    adrRelasi firstRelasi;      // list relasi milik group (Model 2)
+    adrParent next, prev;
 };
-struct ListGroup {
-    adrGroup first, last;
+struct ListParent {
+    adrParent first, last;
 };
 
 // List child: SINGLE linked list, insert FIRST
-struct Netizen {
-    int id;
-    string nama;
-    string username;
-    adrNetizen next;
+struct elmChild {
+    Netizen info;
+    adrChild next;
 };
-struct ListNetizen {
-    adrNetizen first;
+struct ListChild {
+    adrChild first;
 };
 
 // List relasi: SINGLE linked list, insert AFTER (setelah relasi pertama)
 struct Relasi {
-    adrNetizen netizen;
+    adrChild child;
     adrRelasi next;
 };
 
-// parent.cpp
-void createListGroup(ListGroup &LG);
-adrGroup newGroup(int id, string nama, string kategori);
-void insertLastGroup(ListGroup &LG, adrGroup p);
-adrGroup findGroup(ListGroup LG, int id);
-void deleteGroup(ListGroup &LG, adrGroup p);
-void showGroup(ListGroup LG);
+// ===== parent.cpp =====
+void createListParent(ListParent &LP);
+adrParent findGroup(ListParent LP, string idGroup);
+bool insertLastGroup(ListParent &LP, Group g);   // false jika ID sudah ada
+bool deleteGroup(ListParent &LP, string idGroup); // false jika tidak ditemukan
 
-// child.cpp
-void createListNetizen(ListNetizen &LN);
-adrNetizen newNetizen(int id, string nama, string username);
-void insertFirstNetizen(ListNetizen &LN, adrNetizen c);
-adrNetizen findNetizen(ListNetizen LN, int id);
-void deleteNetizen(ListNetizen &LN, ListGroup LG, adrNetizen c);
-void showNetizen(ListNetizen LN);
+// ===== child.cpp =====
+void createListChild(ListChild &LC);
+adrChild findNetizen(ListChild LC, string idNetizen);
+bool insertFirstNetizen(ListChild &LC, Netizen n); // false jika ID sudah ada
+bool deleteNetizen(ListParent &LP, ListChild &LC, string idNetizen);
+void showAllNetizen(ListChild LC, ListParent LP);
 
-// relasi.cpp
-adrRelasi findRelasi(adrGroup p, adrNetizen c);
-bool insertAfterRelasi(adrGroup p, adrNetizen c);
-bool deleteRelasi(adrGroup p, adrNetizen c);
-void deleteAllRelasi(adrGroup p);
-int countMember(adrGroup p);
-void showMember(adrGroup p);
-void showAll(ListGroup LG);
-void showGroupOfNetizen(ListGroup LG, adrNetizen c);
-void showMostAndLeast(ListGroup LG);
+// ===== relasi.cpp =====
+adrRelasi findRelasi(adrParent p, adrChild c);
+int insertRelasi(ListParent &LP, ListChild LC, string idGroup, string idNetizen);
+bool deleteRelasi(adrParent p, adrChild c);
+void deleteAllRelasi(adrParent p);
+int countMember(adrParent p);
+void showAllGroup(ListParent LP);
+void showGroupOfNetizen(ListParent LP, ListChild LC, string idNetizen);
+void showNetizenOfGroup(ListParent LP, string idGroup);
+void showMaxMinGroup(ListParent LP);
 
 #endif
