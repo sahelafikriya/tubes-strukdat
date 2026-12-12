@@ -62,7 +62,6 @@ void createListChild(ListChild &LC);
 adrChild findNetizen(ListChild LC, string idNetizen);
 bool insertFirstNetizen(ListChild &LC, Netizen n); // false jika ID sudah ada
 bool deleteNetizen(ListParent &LP, ListChild &LC, string idNetizen);
-void showAllNetizen(ListChild LC, ListParent LP);
 
 // ===== relasi.cpp =====
 adrRelasi findRelasi(adrParent p, adrChild c);
