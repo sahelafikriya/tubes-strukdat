@@ -9,22 +9,18 @@ adrRelasi findRelasi(adrGroup p, adrNetizen c) {
     return r;
 }
 
-bool insertRelasi(adrGroup p, adrNetizen c) {
+bool insertAfterRelasi(adrGroup p, adrNetizen c) {
     if (findRelasi(p, c) != NULL) {
-        return false; 
+        return false;
     }
     adrRelasi r = new Relasi;
     r->netizen = c;
-    if (p->firstRelasi == NULL || c->id < p->firstRelasi->netizen->id) {
-        r->next = p->firstRelasi;
+    if (p->firstRelasi == NULL) {
+        r->next = NULL;
         p->firstRelasi = r;
     } else {
-        adrRelasi prec = p->firstRelasi;
-        while (prec->next != NULL && prec->next->netizen->id < c->id) {
-            prec = prec->next;
-        }
-        r->next = prec->next;
-        prec->next = r;
+        r->next = p->firstRelasi->next;
+        p->firstRelasi->next = r;
     }
     return true;
 }
