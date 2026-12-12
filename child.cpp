@@ -47,17 +47,3 @@ bool deleteNetizen(ListParent &LP, ListChild &LC, string idNetizen) {
     return true;
 }
 
-void showAllNetizen(ListChild LC, ListParent LP) {
-    if (LC.first == NULL) {
-        cout << "Belum ada data netizen." << endl;
-        return;
-    }
-    for (adrChild c = LC.first; c != NULL; c = c->next) {
-        int jml = 0;
-        for (adrParent p = LP.first; p != NULL; p = p->next) {
-            if (findRelasi(p, c) != NULL) jml++;
-        }
-        cout << "[" << c->info.idNetizen << "] " << c->info.nama
-             << " (@" << c->info.username << ") - " << jml << " group" << endl;
-    }
-}
