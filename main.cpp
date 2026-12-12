@@ -18,7 +18,6 @@ void tampilMenu() {
     cout << "7. Tampilkan Group dari Netizen tertentu" << endl;
     cout << "8. Tampilkan Netizen (Member) dari Group tertentu" << endl;
     cout << "9. Group dengan Member Terbanyak dan Tersedikit" << endl;
-    cout << "10. Tampilkan Semua Netizen" << endl;
     cout << "0. Keluar" << endl;
     cout << "Pilihan: ";
 }
