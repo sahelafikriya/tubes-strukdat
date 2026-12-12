@@ -85,9 +85,6 @@ int main() {
         } else if (pilih == 9) {
             showMaxMinGroup(LP);
 
-        } else if (pilih == 10) {
-            showAllNetizen(LC, LP);
-
         } else if (pilih == 0) {
             cout << "Terima kasih." << endl;
         } else {
