@@ -5,41 +5,65 @@
 #include <string>
 using namespace std;
 
-// ===== Tipe data =====
-struct Group   { string idGroup; string namaGroup; };
-struct Netizen { string idNetizen; string namaNetizen; };
+struct Group;
+struct Netizen;
+struct Relasi;
+typedef Group* adrGroup;
+typedef Netizen* adrNetizen;
+typedef Relasi* adrRelasi;
 
-typedef struct elmChild *adrChild;
-typedef struct elmParent *adrParent;
-typedef struct elmRelasi *adrRelasi;
+// List parent: DOUBLE linked list, insert LAST
+struct Group {
+    int id;
+    string nama;
+    adrRelasi firstRelasi;   // list relasi milik group (Model 2)
+    adrGroup prev, next;
+};
+struct ListGroup {
+    adrGroup first, last;
+};
 
-struct elmChild  { Netizen info; adrChild next; };
-struct elmParent { Group info; adrParent next; adrRelasi firstRelasi; };
-struct elmRelasi { adrChild child; adrRelasi next; };
+// List child: SINGLE linked list, insert FIRST
+struct Netizen {
+    int id;
+    string nama;
+    adrNetizen next;
+};
+struct ListNetizen {
+    adrNetizen first;
+};
 
-struct ListParent { adrParent first; };
-struct ListChild  { adrChild first; };
+// List relasi: SINGLE linked list, insert TERURUT (berdasarkan ID netizen)
+struct Relasi {
+    adrNetizen netizen;
+    adrRelasi next;
+};
 
-// ===== parent.cpp (Sahela) : fungsi group =====
-void createListParent(ListParent &L);
-adrParent newElmParent(Group x);
-void insertParent(ListParent &L, adrParent P);
-void deleteParent(ListParent &L, string idGroup);
-void showParent(ListParent L);
+// parent.cpp
+void createListGroup(ListGroup &LG);
+adrGroup newGroup(int id, string nama);
+void insertLastGroup(ListGroup &LG, adrGroup p);
+adrGroup findGroup(ListGroup LG, int id);
+void deleteGroup(ListGroup &LG, adrGroup p);
+void showGroup(ListGroup LG);
 
-// ===== child.cpp (Berliane) : fungsi netizen =====
-void createListChild(ListChild &L);
-adrChild newElmChild(Netizen x);
-void insertChild(ListChild &L, adrChild C);
-void deleteChild(ListChild &L, string idNetizen);
-void showChild(ListChild L);
+// child.cpp
+void createListNetizen(ListNetizen &LN);
+adrNetizen newNetizen(int id, string nama);
+void insertFirstNetizen(ListNetizen &LN, adrNetizen c);
+adrNetizen findNetizen(ListNetizen LN, int id);
+void deleteNetizen(ListNetizen &LN, ListGroup LG, adrNetizen c);
+void showNetizen(ListNetizen LN);
 
-// ===== relasi.cpp (Fatma) : relasi, pencarian, statistik =====
-void insertRelasi(adrParent P, adrChild C);
-void deleteRelasi(adrParent P, string idNetizen);
-adrParent findParent(ListParent L, string idGroup);
-adrChild findChild(ListChild L, string idNetizen);
-void showRelasi(ListParent L);
-int countChildOfParent(adrParent P);
+// relasi.cpp
+adrRelasi findRelasi(adrGroup p, adrNetizen c);
+bool insertRelasi(adrGroup p, adrNetizen c);
+bool deleteRelasi(adrGroup p, adrNetizen c);
+void deleteAllRelasi(adrGroup p);
+int countMember(adrGroup p);
+void showMember(adrGroup p);
+void showAll(ListGroup LG);
+void showGroupOfNetizen(ListGroup LG, adrNetizen c);
+void showMostAndLeast(ListGroup LG);
 
 #endif
