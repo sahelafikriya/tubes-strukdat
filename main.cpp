@@ -41,7 +41,7 @@ adrNetizen pilihNetizen(ListNetizen LN) {
 }
 
 void tambahRelasi(adrGroup p, adrNetizen c) {
-    if (insertRelasi(p, c)) {
+    if (insertAfterRelasi(p, c)) {
         cout << c->nama << " bergabung ke " << p->nama << "." << endl;
     } else {
         cout << c->nama << " sudah menjadi member " << p->nama << "." << endl;
