@@ -1,24 +1,60 @@
 // sahela
 #include "tubes.h"
 
-void createListParent(ListParent &L) { L.first = NULL; }
-
-adrParent newElmParent(Group x) {
-    adrParent P = new elmParent;
-    P->info = x; P->next = NULL; P->firstRelasi = NULL;
-    return P;
+void createListGroup(ListGroup &LG) {
+    LG.first = NULL;
+    LG.last = NULL;
 }
 
-void insertParent(ListParent &L, adrParent P) {
-    P->next = L.first;
-    L.first = P;
+adrGroup newGroup(int id, string nama) {
+    adrGroup p = new Group;
+    p->id = id;
+    p->nama = nama;
+    p->firstRelasi = NULL;
+    p->prev = NULL;
+    p->next = NULL;
+    return p;
 }
 
-void deleteParent(ListParent &L, string idGroup) {
-    // TODO: Sahela
+void insertLastGroup(ListGroup &LG, adrGroup p) {
+    if (LG.first == NULL) {
+        LG.first = p;
+        LG.last = p;
+    } else {
+        p->prev = LG.last;
+        LG.last->next = p;
+        LG.last = p;
+    }
 }
 
-void showParent(ListParent L) {
-    for (adrParent P = L.first; P != NULL; P = P->next)
-        cout << P->info.idGroup << " - " << P->info.namaGroup << endl;
+adrGroup findGroup(ListGroup LG, int id) {
+    adrGroup p = LG.first;
+    while (p != NULL && p->id != id) {
+        p = p->next;
+    }
+    return p;
+}
+
+void deleteGroup(ListGroup &LG, adrGroup p) {
+    deleteAllRelasi(p); 
+    if (p->prev != NULL) {
+        p->prev->next = p->next;
+    } else {
+        LG.first = p->next;
+    }
+    if (p->next != NULL) {
+        p->next->prev = p->prev;
+    } else {
+        LG.last = p->prev;
+    }
+    delete p;
+}
+
+void showGroup(ListGroup LG) {
+    if (LG.first == NULL) {
+        cout << "Belum ada data group." << endl;
+    }
+    for (adrGroup p = LG.first; p != NULL; p = p->next) {
+        cout << "[" << p->id << "] " << p->nama << endl;
+    }
 }
