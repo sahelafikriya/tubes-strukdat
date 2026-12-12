@@ -57,7 +57,7 @@ void showNetizen(ListNetizen LN);
 
 // relasi.cpp
 adrRelasi findRelasi(adrGroup p, adrNetizen c);
-bool insertRelasi(adrGroup p, adrNetizen c);
+bool insertAfterRelasi(adrGroup p, adrNetizen c);
 bool deleteRelasi(adrGroup p, adrNetizen c);
 void deleteAllRelasi(adrGroup p);
 int countMember(adrGroup p);
