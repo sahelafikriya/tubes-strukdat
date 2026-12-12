@@ -9,6 +9,7 @@ adrRelasi findRelasi(adrGroup p, adrNetizen c) {
     return r;
 }
 
+// insert after: relasi baru disisipkan setelah relasi pertama
 bool insertAfterRelasi(adrGroup p, adrNetizen c) {
     if (findRelasi(p, c) != NULL) {
         return false;
@@ -63,7 +64,8 @@ void showMember(adrGroup p) {
         cout << "   (belum ada member)" << endl;
     }
     for (adrRelasi r = p->firstRelasi; r != NULL; r = r->next) {
-        cout << "   - [" << r->netizen->id << "] " << r->netizen->nama << endl;
+        cout << "   - [" << r->netizen->id << "] " << r->netizen->nama
+             << " (@" << r->netizen->username << ")" << endl;
     }
 }
 
@@ -72,7 +74,7 @@ void showAll(ListGroup LG) {
         cout << "Belum ada data group." << endl;
     }
     for (adrGroup p = LG.first; p != NULL; p = p->next) {
-        cout << "[" << p->id << "] " << p->nama << endl;
+        cout << "[" << p->id << "] " << p->nama << " (" << p->kategori << ")" << endl;
         showMember(p);
     }
 }
@@ -81,7 +83,7 @@ void showGroupOfNetizen(ListGroup LG, adrNetizen c) {
     bool ada = false;
     for (adrGroup p = LG.first; p != NULL; p = p->next) {
         if (findRelasi(p, c) != NULL) {
-            cout << "   - [" << p->id << "] " << p->nama << endl;
+            cout << "   - [" << p->id << "] " << p->nama << " (" << p->kategori << ")" << endl;
             ada = true;
         }
     }
