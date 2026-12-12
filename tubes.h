@@ -16,6 +16,7 @@ typedef Relasi* adrRelasi;
 struct Group {
     int id;
     string nama;
+    string kategori;
     adrRelasi firstRelasi;   // list relasi milik group (Model 2)
     adrGroup prev, next;
 };
@@ -27,13 +28,14 @@ struct ListGroup {
 struct Netizen {
     int id;
     string nama;
+    string username;
     adrNetizen next;
 };
 struct ListNetizen {
     adrNetizen first;
 };
 
-// List relasi: SINGLE linked list, insert TERURUT (berdasarkan ID netizen)
+// List relasi: SINGLE linked list, insert AFTER (setelah relasi pertama)
 struct Relasi {
     adrNetizen netizen;
     adrRelasi next;
@@ -41,7 +43,7 @@ struct Relasi {
 
 // parent.cpp
 void createListGroup(ListGroup &LG);
-adrGroup newGroup(int id, string nama);
+adrGroup newGroup(int id, string nama, string kategori);
 void insertLastGroup(ListGroup &LG, adrGroup p);
 adrGroup findGroup(ListGroup LG, int id);
 void deleteGroup(ListGroup &LG, adrGroup p);
@@ -49,7 +51,7 @@ void showGroup(ListGroup LG);
 
 // child.cpp
 void createListNetizen(ListNetizen &LN);
-adrNetizen newNetizen(int id, string nama);
+adrNetizen newNetizen(int id, string nama, string username);
 void insertFirstNetizen(ListNetizen &LN, adrNetizen c);
 adrNetizen findNetizen(ListNetizen LN, int id);
 void deleteNetizen(ListNetizen &LN, ListGroup LG, adrNetizen c);
