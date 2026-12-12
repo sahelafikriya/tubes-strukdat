@@ -6,10 +6,11 @@ void createListGroup(ListGroup &LG) {
     LG.last = NULL;
 }
 
-adrGroup newGroup(int id, string nama) {
+adrGroup newGroup(int id, string nama, string kategori) {
     adrGroup p = new Group;
     p->id = id;
     p->nama = nama;
+    p->kategori = kategori;
     p->firstRelasi = NULL;
     p->prev = NULL;
     p->next = NULL;
@@ -36,7 +37,7 @@ adrGroup findGroup(ListGroup LG, int id) {
 }
 
 void deleteGroup(ListGroup &LG, adrGroup p) {
-    deleteAllRelasi(p); 
+    deleteAllRelasi(p);
     if (p->prev != NULL) {
         p->prev->next = p->next;
     } else {
@@ -55,6 +56,6 @@ void showGroup(ListGroup LG) {
         cout << "Belum ada data group." << endl;
     }
     for (adrGroup p = LG.first; p != NULL; p = p->next) {
-        cout << "[" << p->id << "] " << p->nama << endl;
+        cout << "[" << p->id << "] " << p->nama << " (" << p->kategori << ")" << endl;
     }
 }
