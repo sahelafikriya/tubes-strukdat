@@ -76,7 +76,9 @@ int main() {
             if (findGroup(LG, id) != NULL) {
                 cout << "ID sudah dipakai." << endl;
             } else {
-                insertLastGroup(LG, newGroup(id, bacaTeks("Nama group: ")));
+                string nama = bacaTeks("Nama group: ");
+                string kategori = bacaTeks("Kategori: ");
+                insertLastGroup(LG, newGroup(id, nama, kategori));
                 cout << "Group ditambahkan." << endl;
             }
         } else if (pilih == 2) {
@@ -84,16 +86,18 @@ int main() {
             if (findNetizen(LN, id) != NULL) {
                 cout << "ID sudah dipakai." << endl;
             } else {
-                insertFirstNetizen(LN, newNetizen(id, bacaTeks("Nama netizen: ")));
+                string nama = bacaTeks("Nama netizen: ");
+                string username = bacaTeks("Username: ");
+                insertFirstNetizen(LN, newNetizen(id, nama, username));
                 cout << "Netizen ditambahkan." << endl;
             }
-        } else if (pilih == 3) {  
+        } else if (pilih == 3) {
             adrGroup p = pilihGroup(LG);
             if (p != NULL) {
                 adrNetizen c = pilihNetizen(LN);
                 if (c != NULL) tambahRelasi(p, c);
             }
-        } else if (pilih == 4) { 
+        } else if (pilih == 4) {
             adrNetizen c = pilihNetizen(LN);
             if (c != NULL) {
                 adrGroup p = pilihGroup(LG);
