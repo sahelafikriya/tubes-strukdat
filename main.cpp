@@ -41,16 +41,24 @@ int main() {
             g.idGroup   = baca("ID Group    : ");
             g.namaGroup = baca("Nama Group  : ");
             g.kategori  = baca("Kategori    : ");
-            if (insertLastGroup(LP, g)) cout << "Group berhasil ditambahkan." << endl;
-            else cout << "Gagal: ID Group sudah terdaftar." << endl;
+            if (findGroup(LP, g.idGroup) != Nil) {
+                cout << "Gagal: ID Group sudah terdaftar." << endl;
+            } else {
+                insertLastGroup(LP, alokasiGroup(g));
+                cout << "Group berhasil ditambahkan." << endl;
+            }
 
         } else if (pilih == 2) {
             Netizen n;
             n.idNetizen = baca("ID Netizen : ");
             n.nama      = baca("Nama        : ");
             n.username  = baca("Username    : ");
-            if (insertFirstNetizen(LC, n)) cout << "Netizen berhasil ditambahkan." << endl;
-            else cout << "Gagal: ID Netizen sudah terdaftar." << endl;
+            if (findNetizen(LC, n.idNetizen) != Nil) {
+                cout << "Gagal: ID Netizen sudah terdaftar." << endl;
+            } else {
+                insertFirstNetizen(LC, alokasiNetizen(n));
+                cout << "Netizen berhasil ditambahkan." << endl;
+            }
 
         } else if (pilih == 3) {
             string idG = baca("ID Group    : ");
@@ -85,11 +93,14 @@ int main() {
         } else if (pilih == 9) {
             showMaxMinGroup(LP);
 
+
         } else if (pilih == 0) {
             cout << "Terima kasih." << endl;
         } else {
             cout << "Pilihan tidak valid." << endl;
         }
     }
+    delAllGroup(LP);        // bebaskan seluruh memori sebelum keluar
+    delAllNetizen(LC);
     return 0;
 }
