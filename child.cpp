@@ -2,48 +2,82 @@
 #include "tubes.h"
 
 void createListChild(ListChild &LC) {
-    LC.first = NULL;
+    LC.first = Nil;
+}
+
+bool isEmptyChild(ListChild LC) {
+    return LC.first == Nil;
+}
+
+adrChild alokasiNetizen(Netizen n) {
+    adrChild c = new elmChild;
+    c->info = n;
+    c->next = Nil;
+    return c;
+}
+
+void dealokasiNetizen(adrChild c) {
+    delete c;
+}
+
+// insert first pada single linked list
+void insertFirstNetizen(ListChild &LC, adrChild c) {
+    c->next = LC.first;
+    LC.first = c;
 }
 
 adrChild findNetizen(ListChild LC, string idNetizen) {
     adrChild c = LC.first;
-    while (c != NULL && c->info.idNetizen != idNetizen) {
+    while (c != Nil && c->info.idNetizen != idNetizen) {
         c = c->next;
     }
     return c;
 }
 
-// insert first pada single linked list
-bool insertFirstNetizen(ListChild &LC, Netizen n) {
-    if (findNetizen(LC, n.idNetizen) != NULL) {
-        return false;
+adrChild findBeforeNetizen(ListChild LC, adrChild c) {
+    if (c == LC.first) return Nil;
+    adrChild prec = LC.first;
+    while (prec != Nil && prec->next != c) {
+        prec = prec->next;
     }
-    adrChild c = new elmChild;
-    c->info = n;
-    c->next = LC.first;
-    LC.first = c;
-    return true;
+    return prec;
+}
+
+void delFirstNetizen(ListChild &LC, adrChild &c) {
+    c = LC.first;
+    LC.first = c->next;
+    c->next = Nil;
+}
+
+void delAfterNetizen(ListChild &LC, adrChild &c, adrChild prec) {
+    c = prec->next;
+    prec->next = c->next;
+    c->next = Nil;
 }
 
 bool deleteNetizen(ListParent &LP, ListChild &LC, string idNetizen) {
     adrChild c = findNetizen(LC, idNetizen);
-    if (c == NULL) {
+    if (c == Nil) {
         return false;
     }
     // putuskan relasi di semua group dulu agar tidak ada dangling pointer
-    for (adrParent p = LP.first; p != NULL; p = p->next) {
+    for (adrParent p = LP.first; p != Nil; p = p->next) {
         deleteRelasi(p, c);
     }
-    if (LC.first == c) {
-        LC.first = c->next;
+    adrChild x;
+    if (c == LC.first) {
+        delFirstNetizen(LC, x);
     } else {
-        adrChild prec = LC.first;
-        while (prec->next != c) {
-            prec = prec->next;
-        }
-        prec->next = c->next;
+        delAfterNetizen(LC, x, findBeforeNetizen(LC, c));
     }
-    delete c;
+    dealokasiNetizen(x);
     return true;
 }
 
+void delAllNetizen(ListChild &LC) {
+    while (!isEmptyChild(LC)) {
+        adrChild c;
+        delFirstNetizen(LC, c);
+        dealokasiNetizen(c);
+    }
+}
