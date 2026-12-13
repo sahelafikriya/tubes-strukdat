@@ -2,55 +2,91 @@
 #include "tubes.h"
 
 void createListParent(ListParent &LP) {
-    LP.first = NULL;
-    LP.last = NULL;
+    LP.first = Nil;
+    LP.last = Nil;
+}
+
+bool isEmptyParent(ListParent LP) {
+    return LP.first == Nil;
+}
+
+adrParent alokasiGroup(Group g) {
+    adrParent p = new elmParent;
+    p->info = g;
+    p->firstRelasi = Nil;
+    p->next = Nil;
+    p->prev = Nil;
+    return p;
+}
+
+void dealokasiGroup(adrParent p) {
+    delete p;
+}
+
+// insert last pada double linked list
+void insertLastGroup(ListParent &LP, adrParent p) {
+    if (isEmptyParent(LP)) {
+        LP.first = p;
+    } else {
+        p->prev = LP.last;
+        LP.last->next = p;
+    }
+    LP.last = p;
 }
 
 adrParent findGroup(ListParent LP, string idGroup) {
     adrParent p = LP.first;
-    while (p != NULL && p->info.idGroup != idGroup) {
+    while (p != Nil && p->info.idGroup != idGroup) {
         p = p->next;
     }
     return p;
 }
 
-// insert last pada double linked list
-bool insertLastGroup(ListParent &LP, Group g) {
-    if (findGroup(LP, g.idGroup) != NULL) {
-        return false;
-    }
-    adrParent p = new elmParent;
-    p->info = g;
-    p->firstRelasi = NULL;
-    p->next = NULL;
-    p->prev = NULL;
-    if (LP.first == NULL) {
-        LP.first = p;
-        LP.last = p;
+void delFirstGroup(ListParent &LP, adrParent &p) {
+    p = LP.first;
+    LP.first = p->next;
+    if (LP.first != Nil) {
+        LP.first->prev = Nil;
     } else {
-        p->prev = LP.last;
-        LP.last->next = p;
-        LP.last = p;
+        LP.last = Nil;
     }
-    return true;
+    p->next = Nil;
+}
+
+// melepas elemen sesudah prec (bisa elemen tengah atau terakhir)
+void delAfterGroup(ListParent &LP, adrParent &p, adrParent prec) {
+    p = prec->next;
+    prec->next = p->next;
+    if (p->next != Nil) {
+        p->next->prev = prec;
+    } else {
+        LP.last = prec;
+    }
+    p->next = Nil;
+    p->prev = Nil;
 }
 
 bool deleteGroup(ListParent &LP, string idGroup) {
     adrParent p = findGroup(LP, idGroup);
-    if (p == NULL) {
+    if (p == Nil) {
         return false;
     }
     deleteAllRelasi(p);          // netizen TIDAK ikut terhapus
-    if (p->prev != NULL) {
-        p->prev->next = p->next;
+    adrParent x;
+    if (p == LP.first) {
+        delFirstGroup(LP, x);
     } else {
-        LP.first = p->next;
+        delAfterGroup(LP, x, p->prev);
     }
-    if (p->next != NULL) {
-        p->next->prev = p->prev;
-    } else {
-        LP.last = p->prev;
-    }
-    delete p;
+    dealokasiGroup(x);
     return true;
+}
+
+void delAllGroup(ListParent &LP) {
+    while (!isEmptyParent(LP)) {
+        adrParent p;
+        delFirstGroup(LP, p);
+        deleteAllRelasi(p);
+        dealokasiGroup(p);
+    }
 }
