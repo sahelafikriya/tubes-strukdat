@@ -6,7 +6,7 @@
 #include <cstdlib>
 using namespace std;
 
-// ===== Info (data) =====
+// data
 struct Group {
     string idGroup;
     string namaGroup;
@@ -29,7 +29,7 @@ typedef Relasi* adrRelasi;
 // List parent: DOUBLE linked list, insert LAST
 struct elmParent {
     Group info;
-    adrRelasi firstRelasi;      // list relasi milik group (Model 2)
+    adrRelasi firstRelasi;      // list relasi milik group
     adrParent next, prev;
 };
 struct ListParent {
@@ -51,19 +51,19 @@ struct Relasi {
     adrRelasi next;
 };
 
-// ===== parent.cpp =====
+// parent.cpp
 void createListParent(ListParent &LP);
 adrParent findGroup(ListParent LP, string idGroup);
 bool insertLastGroup(ListParent &LP, Group g);   // false jika ID sudah ada
 bool deleteGroup(ListParent &LP, string idGroup); // false jika tidak ditemukan
 
-// ===== child.cpp =====
+// child.cpp 
 void createListChild(ListChild &LC);
 adrChild findNetizen(ListChild LC, string idNetizen);
 bool insertFirstNetizen(ListChild &LC, Netizen n); // false jika ID sudah ada
 bool deleteNetizen(ListParent &LP, ListChild &LC, string idNetizen);
 
-// ===== relasi.cpp =====
+//  relasi.cpp 
 adrRelasi findRelasi(adrParent p, adrChild c);
 int insertRelasi(ListParent &LP, ListChild LC, string idGroup, string idNetizen);
 bool deleteRelasi(adrParent p, adrChild c);
