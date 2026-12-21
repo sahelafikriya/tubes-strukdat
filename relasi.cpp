@@ -1,4 +1,4 @@
-// fatma
+// sofia ( singgle linked list)
 #include "tubes.h"
 
 bool isEmptyRelasi(adrParent p) {
@@ -119,7 +119,7 @@ void showAllGroup(ListParent LP) {
     }
     for (adrParent p = LP.first; p != Nil; p = p->next) {
         cout << "[" << p->info.idGroup << "] " << p->info.namaGroup
-             << " (" << p->info.kategori << ") - " << countMember(p) << " member" << endl;
+             << " - " << countMember(p) << " member" << endl;
         printMember(p);
     }
 }
@@ -134,8 +134,7 @@ void showGroupOfNetizen(ListParent LP, ListChild LC, string idNetizen) {
     bool ada = false;
     for (adrParent p = LP.first; p != Nil; p = p->next) {
         if (findRelasi(p, c) != Nil) {
-            cout << "   - [" << p->info.idGroup << "] " << p->info.namaGroup
-                 << " (" << p->info.kategori << ")" << endl;
+            cout << "   - [" << p->info.idGroup << "] " << p->info.namaGroup << endl;
             ada = true;
         }
     }
