@@ -1,4 +1,4 @@
-// sahela
+// sahela ( double linked list)
 #include "tubes.h"
 
 void createListParent(ListParent &LP) {
@@ -88,5 +88,15 @@ void delAllGroup(ListParent &LP) {
         delFirstGroup(LP, p);
         deleteAllRelasi(p);
         dealokasiGroup(p);
+    }
+}
+//untuk menampilkan daftar grub di awal( revisi)
+void showDaftarGroup (ListParent LP){
+    cout << "DAFTAR GROUP :" << endl;
+    if (isEmptyParent(LP)){
+        cout << "  (belum ada daftar group )" << endl;
+    }
+    for (adrParent p= LP.first; p!= Nil; p =p->next){
+        cout<< " [" << p->info.idGroup<<"]" << p->info.namaGroup<< endl;
     }
 }
