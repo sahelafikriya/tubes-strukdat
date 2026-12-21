@@ -7,8 +7,11 @@ string baca(string isi) {
     return a;
 }
 
-void tampilMenu() {
-    cout << "\n===== DATA SOSIAL MEDIA (Multi Linked List Model 2) =====" << endl;
+void tampilMenu(ListParent LP, ListChild LC) {
+    cout << "\n=================== DATA SOSIAL MEDIA =====================" << endl;
+    showDaftarGroup(LP);      //untuk daftar grub 
+    showDaftarNetizen(LC);    //dan netizen yang telah ditambahkan(revisi)
+    cout << "------------------------------------------------------------" << endl;
     cout << "1. Tambah Group" << endl;
     cout << "2. Tambah Netizen" << endl;
     cout << "3. Tambah Relasi (Netizen masuk Group)" << endl;
@@ -30,17 +33,16 @@ int main() {
 
     int pilih = -1;
     while (pilih != 0) {
-        tampilMenu();
+        tampilMenu(LP,LC);
         string in;
         getline(cin, in);
         pilih = atoi(in.c_str());
         cout << endl;
 
-        if (pilih == 1) {
+        if (pilih == 1) {       
             Group g;
-            g.idGroup   = baca("ID Group    : ");
-            g.namaGroup = baca("Nama Group  : ");
-            g.kategori  = baca("Kategori    : ");
+            g.idGroup   = baca("ID Group    : ");        //hanya memasukan id grub
+            g.namaGroup = baca("Nama Group  : ");       // dan nama grub -kategori dihapus (revisi) 
             if (findGroup(LP, g.idGroup) != Nil) {
                 cout << "Gagal: ID Group sudah terdaftar." << endl;
             } else {
@@ -100,7 +102,7 @@ int main() {
             cout << "Pilihan tidak valid." << endl;
         }
     }
-    delAllGroup(LP);        // bebaskan seluruh memori sebelum keluar
+    delAllGroup(LP);     // bebaskan seluruh memori sebelum keluar
     delAllNetizen(LC);
     return 0;
 }
