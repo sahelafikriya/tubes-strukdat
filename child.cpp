@@ -1,4 +1,4 @@
-// berliane
+// berliane (singgle linked list)
 #include "tubes.h"
 
 void createListChild(ListChild &LC) {
@@ -81,3 +81,16 @@ void delAllNetizen(ListChild &LC) {
         dealokasiNetizen(c);
     }
 }
+//untuk menampilkan daftar netizen di awal( revisi)
+void showDaftarNetizen(ListChild LC) {
+    cout << "DAFTAR NETIZEN :" << endl;
+    if (isEmptyChild(LC)) {
+        cout << "   (belum ada netizen)" << endl;
+    }
+    for (adrChild c = LC.first; c != Nil; c = c->next) {
+        cout << "   [" << c->info.idNetizen << "] " << c->info.nama
+             << " (@" << c->info.username << ")" << endl;
+    }
+}
+    
+
